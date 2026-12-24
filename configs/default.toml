@@ -1,0 +1,45 @@
+[data]
+dataset = "d1"
+data_root = "data/raw"
+grouping_manifest = "data/grouping.csv"
+allow_proxy_grouping = false
+window_mode = "time"
+window_seconds = 30
+stride_seconds = 10
+micro_interval_seconds = 1
+causal_context_seconds = 60
+window_budget_mode = "per_session_cap"
+train_ratio = 0.7
+val_ratio = 0.1
+test_ratio = 0.2
+scm_folds = 5
+scm_trees = 100
+scm_depth = 3
+variance_epsilon = 1e-8
+llm_domains = ["openai", "anthropic", "deepseek", "chatglm"]
+osn_domains = ["mastodon"]
+
+[model]
+d_model = 128
+domain_dim = 32
+layers = 4
+dropout = 0.1
+causal_hidden = 128
+lambda_causal = 0.5
+gct_weight = 1.0
+scm_weight = 1.0
+te_weight = 1.0
+encoder_type = "ssm"
+causal_order = "gct_scm_te"
+
+[train]
+output_dir = "runs/main"
+epochs = 80
+batch_size = 128
+lr = 1e-3
+weight_decay = 1e-4
+device = "auto"
+seed = 13
+seeds = [13, 29, 47, 71, 101]
+early_stopping_patience = 10
+deterministic = true
